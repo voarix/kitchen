@@ -1,7 +1,10 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type {Metadata} from "next";
+import {Geist, Geist_Mono} from "next/font/google";
 import "./globals.css";
-import {HeroUIProvider} from "@heroui/system";
+import Header from "@/components/UI/header";
+import {Providers} from "@/providers/provider";
+import {siteConfig} from "@/config/site.config";
+import {layoutConfig} from "@/config/layout.config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Татарская кухня",
-  description: "Рецепты кыргызской кухни",
+  title: siteConfig.title,
+  description: siteConfig.description,
 };
 
 export default function RootLayout({
@@ -28,9 +31,22 @@ export default function RootLayout({
         <body
             className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-        <HeroUIProvider>
-            {children}
-        </HeroUIProvider>
+        <Providers>
+            <Header/>
+            <main className={`flex flex-col h-[calc(100vh-${layoutConfig.headerHeight}-${layoutConfig.footerHeight})] w-full justify-start items-center`}
+            style={{
+                height: `calc(100vh - ${layoutConfig.headerHeight} - ${layoutConfig.footerHeight})`
+            }}>
+                {children}
+            </main>
+            <footer className={`flex items-center justify-center`}
+                    style={{
+                        height: layoutConfig.footerHeight
+                    }}>
+
+                <p>{siteConfig.description}</p>
+            </footer>
+        </Providers>
         </body>
         </html>
     );
